@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel – SegarDesa</title>
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+
+  <!-- ===================== SIDEBAR ===================== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <span class="logo-icon">🌿</span>
+      <span>SegarDesa</span>
+    </div>
+    <div class="sidebar-admin-badge">Admin Panel</div>
+    <nav class="sidebar-nav">
+      <a href="#overview"  class="sidebar-link active" data-tab="overview">
+        <span>📊</span> Ringkasan
+      </a>
+      <a href="#finance"   class="sidebar-link" data-tab="finance">
+        <span>💰</span> Keuangan
+      </a>
+      <a href="#orders"    class="sidebar-link" data-tab="orders">
+        <span>🛒</span> Pesanan
+      </a>
+      <a href="#profiles"  class="sidebar-link" data-tab="profiles">
+        <span>👤</span> Profil Anggota
+      </a>
+      <a href="#products"  class="sidebar-link" data-tab="products">
+        <span>🥬</span> Produk Terlaris
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="index.html" class="back-link">← Kembali ke Website</a>
+    </div>
+  </aside>
+
+  <!-- ===================== MAIN ===================== -->
+  <main class="main-content">
+
+    <!-- Top bar -->
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">☰</button>
+      <h1 class="topbar-title">Dashboard Admin</h1>
+      <div class="topbar-actions">
+        <button class="btn-refresh" id="refreshBtn" title="Refresh data">🔄 Refresh</button>
+        <span class="topbar-date" id="currentDate"></span>
+      </div>
+    </header>
+
+    <!-- ============ TAB: RINGKASAN ============ -->
+    <section id="tab-overview" class="tab-content active">
+
+      <!-- Summary Cards Row 1 -->
+      <div class="summary-grid" id="summaryCards">
+        <div class="summary-card">
+          <div class="card-icon" style="background:#e8f5e9">🌾</div>
+          <div>
+            <div class="card-label">Total Anggota Terdaftar</div>
+            <div class="card-value" id="statFarmers">–</div>
+          </div>
+        </div>
+        <div class="summary-card">
+          <div class="card-icon" style="background:#e3f2fd">🛒</div>
+          <div>
+            <div class="card-label">Total Pesanan</div>
+            <div class="card-value" id="statOrders">–</div>
+          </div>
+        </div>
+        <div class="summary-card">
+          <div class="card-icon" style="background:#fff8e1">💰</div>
+          <div>
+            <div class="card-label">Total Pendapatan</div>
+            <div class="card-value" id="statRevenue">–</div>
+          </div>
+        </div>
+        <div class="summary-card" id="profitCard">
+          <div class="card-icon" style="background:#e8f5e9">📈</div>
+          <div>
+            <div class="card-label">Keuntungan Bersih</div>
+            <div class="card-value" id="statProfit">–</div>
+          </div>
+        </div>
+        <div class="summary-card">
+          <div class="card-icon" style="background:#fce4ec">📅</div>
+          <div>
+            <div class="card-label">Pesanan Bulan Ini</div>
+            <div class="card-value" id="statMonthly">–</div>
+          </div>
+        </div>
+        <div class="summary-card" id="monthlyProfitCard">
+          <div class="card-icon" style="background:#f3e5f5">💵</div>
+          <div>
+            <div class="card-label">Laba Bulan Ini</div>
+            <div class="card-value" id="statMonthlyProfit">–</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="charts-row">
+        <div class="chart-card">
+          <h3 class="chart-title">📈 Pesanan 7 Hari Terakhir</h3>
+          <canvas id="ordersChart" height="240"></canvas>
+          <p class="chart-empty" id="ordersChartEmpty" hidden>Belum ada data pesanan.</p>
+        </div>
+        <div class="chart-card">
+          <h3 class="chart-title">🥧 Status Pesanan</h3>
+          <canvas id="statusChart" height="240"></canvas>
+          <p class="chart-empty" id="statusChartEmpty" hidden>Belum ada data.</p>
+        </div>
+      </div>
+
+      <!-- Two column: Top Products + Farmer Stats -->
+      <div class="two-col-grid">
+        <div class="data-card">
+          <h3 class="data-card-title">🥬 Produk Terlaris</h3>
+          <div class="table-wrap">
+            <table id="topProductsTable">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Produk</th>
+                  <th>Pesanan</th>
+                  <th>Pendapatan</th>
+                </tr>
+              </thead>
+              <tbody id="topProductsBody">
+                <tr><td colspan="4" class="loading">Memuat data...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="data-card">
+          <h3 class="data-card-title">🌾 Statistik Anggota</h3>
+          <div class="farmer-stats-grid" id="farmerStatsGrid">
+            <div class="stat-item">
+              <div class="stat-icon">⏳</div>
+              <div class="stat-label">Menunggu</div>
+              <div class="stat-num" id="fsPending">–</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-icon">✅</div>
+              <div class="stat-label">Disetujui</div>
+              <div class="stat-num" id="fsApproved">–</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-icon">❌</div>
+              <div class="stat-label">Ditolak</div>
+              <div class="stat-num" id="fsRejected">–</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-icon">🌾</div>
+              <div class="stat-label">Petani</div>
+              <div class="stat-num" id="ftPetani">–</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-icon">🏪</div>
+              <div class="stat-label">Pedagang</div>
+              <div class="stat-num" id="ftPedagang">–</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-icon">👥</div>
+              <div class="stat-label">Kelompok</div>
+              <div class="stat-num" id="ftKelompok">–</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ============ TAB: KEUANGAN ============ -->
+    <section id="tab-finance" class="tab-content">
+      <div class="section-toolbar">
+        <h2 class="section-title">💰 Laporan Keuangan</h2>
+      </div>
+
+      <!-- Financial Summary Cards -->
+      <div class="finance-summary-grid">
+        <div class="finance-card finance-revenue">
+          <div class="finance-card-icon">💵</div>
+          <div class="finance-card-body">
+            <div class="finance-card-label">Total Pendapatan</div>
+            <div class="finance-card-value" id="finRevenue">–</div>
+            <div class="finance-card-sub" id="finMonthRevenue">Bulan ini: –</div>
+          </div>
+        </div>
+        <div class="finance-card finance-cost">
+          <div class="finance-card-icon">📦</div>
+          <div class="finance-card-body">
+            <div class="finance-card-label">Total Modal / Biaya</div>
+            <div class="finance-card-value" id="finCost">–</div>
+            <div class="finance-card-sub" id="finMonthCost">Bulan ini: –</div>
+          </div>
+        </div>
+        <div class="finance-card" id="finProfitCard">
+          <div class="finance-card-icon" id="finProfitIcon">📈</div>
+          <div class="finance-card-body">
+            <div class="finance-card-label" id="finProfitLabel">Keuntungan Bersih</div>
+            <div class="finance-card-value" id="finProfit">–</div>
+            <div class="finance-card-sub" id="finMonthProfit">Bulan ini: –</div>
+          </div>
+        </div>
+        <div class="finance-card finance-margin">
+          <div class="finance-card-icon">📊</div>
+          <div class="finance-card-body">
+            <div class="finance-card-label">Margin Keuntungan</div>
+            <div class="finance-card-value" id="finMargin">–</div>
+            <div class="finance-card-sub">Dari total pendapatan</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Revenue vs Cost Chart -->
+      <div class="chart-card">
+        <h3 class="chart-title">📊 Pendapatan vs Modal – 7 Hari Terakhir</h3>
+        <canvas id="revenueVsCostChart" height="260"></canvas>
+        <p class="chart-empty" id="revenueVsCostEmpty" hidden>Belum ada data transaksi.</p>
+        <div class="chart-legend">
+          <span class="legend-dot" style="background:#40916c"></span> Pendapatan
+          <span class="legend-dot" style="background:#f9c74f;margin-left:1rem"></span> Modal
+          <span class="legend-dot" style="background:#74c69d;margin-left:1rem"></span> Laba
+        </div>
+      </div>
+
+      <!-- Per-product P&L Table -->
+      <div class="data-card">
+        <h3 class="data-card-title">📋 Laba/Rugi per Produk</h3>
+        <div class="table-wrap">
+          <table id="plTable">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Produk</th>
+                <th>Pesanan</th>
+                <th>Pendapatan</th>
+                <th>Modal</th>
+                <th>Laba/Rugi</th>
+                <th>Margin</th>
+              </tr>
+            </thead>
+            <tbody id="plBody">
+              <tr><td colspan="7" class="loading">Memuat data...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ============ TAB: PESANAN ============ -->
+    <section id="tab-orders" class="tab-content">
+      <div class="section-toolbar">
+        <h2 class="section-title">🛒 Manajemen Pesanan</h2>
+        <button class="btn-add" id="addOrderBtn">+ Tambah Pesanan</button>
+      </div>
+
+      <!-- Form tambah pesanan -->
+      <div class="form-card" id="addOrderForm" hidden>
+        <h3>Tambah Pesanan Baru</h3>
+        <div class="form-grid-2">
+          <div class="fg">
+            <label>Nama Pelanggan *</label>
+            <input type="text" id="ord_customerName" placeholder="Nama pelanggan" />
+          </div>
+          <div class="fg">
+            <label>Nomor HP *</label>
+            <input type="tel" id="ord_phone" placeholder="Nomor HP" />
+          </div>
+          <div class="fg">
+            <label>Produk *</label>
+            <select id="ord_product">
+              <option value="Bayam Segar">Bayam Segar</option>
+              <option value="Kangkung">Kangkung</option>
+              <option value="Cabai Merah">Cabai Merah</option>
+              <option value="Tomat">Tomat</option>
+              <option value="Sawi Hijau">Sawi Hijau</option>
+              <option value="Wortel">Wortel</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label>Jumlah *</label>
+            <input type="number" id="ord_qty" value="1" min="1" />
+          </div>
+          <div class="fg">
+            <label>Satuan</label>
+            <select id="ord_unit">
+              <option value="ikat">ikat</option>
+              <option value="kg">kg</option>
+              <option value="ons">ons</option>
+              <option value="pcs">pcs</option>
+              <option value="bungkus">bungkus</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label>Harga Jual per Satuan (Rp) *</label>
+            <input type="number" id="ord_price" placeholder="5000" min="0" />
+          </div>
+          <div class="fg">
+            <label>Harga Modal per Satuan (Rp)</label>
+            <input type="number" id="ord_cost" placeholder="3000" min="0" />
+          </div>
+          <div class="fg">
+            <label>Alamat Pengiriman</label>
+            <input type="text" id="ord_address" placeholder="Alamat lengkap" />
+          </div>
+          <div class="fg full">
+            <label>Catatan</label>
+            <input type="text" id="ord_notes" placeholder="Catatan tambahan (opsional)" />
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn-primary-sm" id="saveOrderBtn">💾 Simpan Pesanan</button>
+          <button class="btn-cancel"     id="cancelOrderBtn">Batal</button>
+        </div>
+        <p class="form-msg" id="orderFormMsg"></p>
+      </div>
+
+      <!-- Orders Table -->
+      <div class="data-card">
+        <div class="table-toolbar">
+          <input type="text" class="search-input" id="orderSearch" placeholder="🔍 Cari pesanan..." />
+        </div>
+        <div class="table-wrap">
+          <table id="ordersTable">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Pelanggan</th>
+                <th>Produk</th>
+                <th>Jml</th>
+                <th>Pendapatan</th>
+                <th>Modal</th>
+                <th>Laba</th>
+                <th>Status</th>
+                <th>Tanggal</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="ordersBody">
+              <tr><td colspan="10" class="loading">Memuat data...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TAB: PROFIL ANGGOTA ============ -->
+    <section id="tab-profiles" class="tab-content">
+      <div class="section-toolbar">
+        <h2 class="section-title">👤 Profil Petani &amp; Pedagang</h2>
+      </div>
+
+      <!-- Filters -->
+      <div class="profile-filters">
+        <input type="text" class="search-input" id="farmerSearch" placeholder="🔍 Cari nama, desa, produk..." />
+        <select id="farmerStatusFilter" class="filter-select">
+          <option value="">Semua Status</option>
+          <option value="pending">Menunggu</option>
+          <option value="approved">Disetujui</option>
+          <option value="rejected">Ditolak</option>
+        </select>
+        <select id="farmerTypeFilter" class="filter-select">
+          <option value="">Semua Jenis</option>
+          <option value="petani">Petani</option>
+          <option value="pedagang">Pedagang</option>
+          <option value="kelompok">Kelompok</option>
+        </select>
+      </div>
+
+      <!-- Profile Cards Grid -->
+      <div class="profile-grid" id="profileGrid">
+        <div class="loading" style="grid-column:1/-1;padding:2rem;text-align:center">Memuat data...</div>
+      </div>
+
+      <!-- Empty state -->
+      <p class="profile-empty" id="profileEmpty" hidden>Tidak ada data yang sesuai.</p>
+
+    </section>
+
+    <!-- ============ TAB: PRODUK TERLARIS ============ -->
+    <section id="tab-products" class="tab-content">
+      <div class="section-toolbar">
+        <h2 class="section-title">🥬 Laporan Produk Terlaris</h2>
+      </div>
+      <div class="data-card">
+        <div class="table-wrap">
+          <table id="productsReportTable">
+            <thead>
+              <tr>
+                <th>Peringkat</th>
+                <th>Produk</th>
+                <th>Total Pesanan</th>
+                <th>Total Pendapatan</th>
+                <th>% dari Total</th>
+              </tr>
+            </thead>
+            <tbody id="productsReportBody">
+              <tr><td colspan="5" class="loading">Memuat data...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="chart-card" style="margin-top:1.5rem">
+        <h3 class="chart-title">💰 Pendapatan per Produk</h3>
+        <canvas id="productRevenueChart" height="260"></canvas>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

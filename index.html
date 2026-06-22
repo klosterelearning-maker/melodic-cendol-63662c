@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SegarDesa - Sayuran segar langsung dari petani desa. Belanja mudah, harga terjangkau, dukung UMKM lokal." />
+  <title>SegarDesa – Sayuran Segar dari Petani Desa</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <nav id="navbar">
+    <div class="container nav-inner">
+      <a href="#beranda" class="logo">
+        <span class="logo-icon">🌿</span>
+        <span>SegarDesa</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#beranda" class="nav-link">Beranda</a></li>
+        <li><a href="#produk" class="nav-link">Produk</a></li>
+        <li><a href="#keunggulan" class="nav-link">Keunggulan</a></li>
+        <li><a href="#cara-pesan" class="nav-link">Cara Pesan</a></li>
+        <li><a href="#kontak" class="nav-link">Kontak</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="https://wa.me/6281234567890?text=Halo%20SegarDesa,%20saya%20ingin%20memesan%20sayuran"
+           class="btn btn-primary" target="_blank" rel="noopener">
+          🛒 Pesan Sekarang
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Buka menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===================== HERO ===================== -->
+  <section id="beranda" class="hero">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <span class="hero-badge">🌱 Langsung dari Petani Lokal</span>
+        <h1 class="hero-title">
+          Sayuran Segar<br />
+          <span class="accent">Langsung dari</span><br />
+          Petani Desa
+        </h1>
+        <p class="hero-subtitle">
+          Dipanen pagi hari, tiba di meja makan Anda sore harinya.
+          Produk berkualitas tinggi, harga bersahabat, dan setiap pembelian
+          mendukung petani serta UMKM lokal di desa.
+        </p>
+        <div class="hero-btns">
+          <a href="#produk" class="btn btn-primary btn-lg">
+            🥦 Lihat Produk
+          </a>
+          <a href="https://wa.me/6281234567890?text=Halo%20SegarDesa,%20saya%20ingin%20memesan%20sayuran"
+             class="btn btn-outline btn-lg" target="_blank" rel="noopener">
+            💬 Hubungi WhatsApp
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <strong>500+</strong>
+            <span>Pelanggan Puas</span>
+          </div>
+          <div class="stat">
+            <strong>20+</strong>
+            <span>Petani Mitra</span>
+          </div>
+          <div class="stat">
+            <strong>15+</strong>
+            <span>Jenis Sayuran</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-image">
+        <div class="hero-img-card">
+          <div class="hero-emoji-grid">
+            <span>🥬</span><span>🍅</span>
+            <span>🌶️</span><span>🥕</span>
+            <span>🥦</span><span>🌿</span>
+          </div>
+          <div class="hero-img-label">Segar • Organik • Lokal</div>
+        </div>
+        <div class="hero-badge-float top-right">✅ Bebas Pestisida</div>
+        <div class="hero-badge-float bottom-left">🚚 Antar ke Rumah</div>
+      </div>
+    </div>
+
+    <!-- Gelombang dekoratif -->
+    <div class="hero-wave">
+      <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg">
+        <path fill="#f8fff9" d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ===================== KEUNGGULAN ===================== -->
+  <section id="keunggulan" class="features">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Kenapa Pilih Kami?</span>
+        <h2>Keunggulan <span class="accent">SegarDesa</span></h2>
+        <p>Kami hadir untuk memastikan sayuran segar terbaik sampai langsung ke tangan Anda</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🌾</div>
+          <h3>Dipanen Langsung dari Kebun</h3>
+          <p>Sayuran kami dipanen setiap pagi langsung dari lahan pertanian mitra petani desa. Kesegaran terjamin 100%.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🚀</div>
+          <h3>Tanpa Rantai Distribusi Panjang</h3>
+          <p>Langsung dari petani ke pembeli tanpa perantara berlebihan. Harga lebih murah, sayuran lebih segar.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🤝</div>
+          <h3>Mendukung Petani Lokal</h3>
+          <p>Setiap pembelian Anda membantu meningkatkan pendapatan petani lokal dan menggerakkan ekonomi desa.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💰</div>
+          <h3>Harga Terjangkau & Kualitas Terjaga</h3>
+          <p>Kami berkomitmen memberikan harga terbaik tanpa mengorbankan kualitas. Belanja hemat, makan sehat.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PRODUK ===================== -->
+  <section id="produk" class="products">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Pilihan Produk</span>
+        <h2>Sayuran <span class="accent">Pilihan Hari Ini</span></h2>
+        <p>Dipetik segar setiap hari dari kebun petani mitra kami</p>
+      </div>
+
+      <div class="products-grid">
+
+        <!-- Bayam Segar -->
+        <div class="product-card">
+          <div class="product-img" style="background: linear-gradient(135deg,#43a047,#a5d6a7);">
+            <span>🥬</span>
+          </div>
+          <div class="product-body">
+            <div class="product-badge">Stok Tersedia</div>
+            <h3>Bayam Segar</h3>
+            <p>Bayam hijau segar kaya zat besi dan vitamin A. Cocok untuk tumis, sup, dan lalapan.</p>
+            <div class="product-footer">
+              <span class="product-price">Mulai Rp 3.000<small>/ikat</small></span>
+              <a href="https://wa.me/6281234567890?text=Halo%20SegarDesa,%20saya%20ingin%20pesan%20Bayam%20Segar"
+                 class="btn btn-sm btn-green" target="_blank" rel="noopener">Pesan</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kangkung -->
+        <div class="product-card">
+          <div class="product-img" style="background: linear-gradient(135deg,#2e7d32,#81c784);">
+            <span>🌿</span>
+          </div>
+          <div class="product-body">
+            <div class="product-badge">Stok Tersedia</div>
+            <h3>Kangkung</h3>
+            <p>Kangkung segar dan renyah. Sempurna untuk tumis kangkung pedas favorit keluarga.</p>
+            <div class="product-footer">
+              <span class="product-price">Mulai Rp 3.000<small>/ikat</small></span>
+              <a href="https://wa.me/6281234567890?text=Halo%20SegarDesa,%20saya%20ingin%20pesan%20Kangkung"
+                 class="btn btn-sm btn-green" target="_blank" rel="noopener">Pesan</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cabai Merah -->
+        <div class="product-card">
+          <div class="product-img" style="background: linear-gradient(135deg,#c62828,#ef9a9a);">
+            <span>🌶️</span>
+          </div>
+          <div class="product-body">
+            <div class="product-badge">Stok Tersedia</div>
+            <h3>Cabai Merah</h3>
+            <p>Cabai merah keriting segar. Pedas, wangi, cocok untuk sambal dan masakan sehari-hari.</p>
+            <div class="product-footer">
+              <span class="product-price">Mulai Rp 8.000<small>/ons</small></span>
+              <a href="https://wa.me/6281234567890?text=Halo%20SegarDesa,%20saya%20ingin%20pesan%20Cabai%20Merah"
+                 class="btn btn-sm btn-green" target="_blank" rel="noopener">Pesan</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tomat -->
+        <div class="product-card">
+          <div class="product-img" style="background: linear-gradient(135deg,#e64a19,#ffccbc);">
+            <span>🍅</span>
+          </div>
+          <div class="product-body">
+            <div class="product-badge">Stok Tersedia</div>
+            <h3>Tomat</h3>
+            <p>Tomat merah segar, manis-asam alami. Kaya vitamin C untuk minuman, masakan, dan salad.</p>
+            <div class="product-footer">
+              <span class="product-price">Mulai Rp 5.000<small>/kg</small></span>
+              <a href="https://wa.me/6281234567890?text=Halo%20SegarDesa,%20saya%20ingin%20pesan%20Tomat"
+                 class="btn btn-sm btn-green" target="_blank" rel="noopener">Pesan</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sawi Hijau -->
+        <div class="product-card">
+          <div class="product-img" style="background: linear-gradient(135deg,#558b2f,#c5e1a5);">
+            <span>🥦</span>
+          </div>
+          <div class="product-body">
+            <div class="product-badge">Stok Tersedia</div>
+            <h3>Sawi Hijau</h3>
+            <p>Sawi hijau renyah dan menyehatkan. Cocok untuk cap cay, sup, dan pelengkap mie.</p>
+            <div class="product-footer">
+              <span class="product-price">Mulai Rp 4.000<small>/ikat</small></span>
+              <a href="https://wa.me/6281234567890?text=Halo%20SegarDesa,%20saya%20ingin%20pesan%20Sawi%20Hijau"
+                 class="btn btn-sm btn-green" target="_blank" rel="noopener">Pesan</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Wortel -->
+        <div class="product-card">
+          <div class="product-img" style="background: linear-gradient(135deg,#e65100,#ffcc80);">
+            <span>🥕</span>
+          </div>
+          <div class="product-body">
+            <div class="product-badge">Stok Tersedia</div>
+            <h3>Wortel</h3>
+            <p>Wortel segar manis kaya beta-karoten. Baik untuk mata, cocok untuk jus, sup, dan tumis.</p>
+            <div class="product-footer">
+              <span class="product-price">Mulai Rp 6.000<small>/kg</small></span>
+              <a href="https://wa.me/6281234567890?text=Halo%20SegarDesa,%20saya%20ingin%20pesan%20Wortel"
+                 class="btn btn-sm btn-green" target="_blank" rel="noopener">Pesan</a>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /products-grid -->
+    </div>
+  </section>
+
+  <!-- ===================== TENTANG ===================== -->
+  <section id="tentang" class="about">
+    <div class="container about-inner">
+      <div class="about-visual">
+        <div class="about-img-box">
+          <div class="about-emoji-wrap">
+            <span class="about-big-emoji">🌾</span>
+            <span class="about-sub-emoji a">🧑‍🌾</span>
+            <span class="about-sub-emoji b">🌿</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-text">
+        <span class="section-tag">Tentang Kami</span>
+        <h2>Inisiatif <span class="accent">UMKM Desa</span> untuk Petani Lokal</h2>
+        <p>
+          <strong>SegarDesa</strong> lahir dari semangat untuk membantu petani lokal
+          memasarkan hasil panen mereka secara digital. Kami adalah inisiatif UMKM
+          desa yang menghubungkan petani dengan konsumen langsung tanpa perantara berlebihan.
+        </p>
+        <p>
+          Berawal dari keprihatinan akan sulitnya petani menjual hasil panen dengan harga
+          layak, SegarDesa hadir sebagai jembatan antara kebun dan dapur Anda. Bersama kami,
+          petani mendapatkan harga yang adil, dan konsumen mendapatkan sayuran terbaik.
+        </p>
+        <ul class="about-list">
+          <li>✅ Bermitra dengan 20+ petani lokal berpengalaman</li>
+          <li>✅ Dipanen setiap pagi untuk kesegaran maksimal</li>
+          <li>✅ 100% bebas bahan kimia berbahaya</li>
+          <li>✅ Mendukung ekonomi desa secara berkelanjutan</li>
+        </ul>
+        <a href="#daftar-petani" class="btn btn-outline-green">
+          🤝 Bergabung sebagai Petani Mitra
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CARA PESAN ===================== -->
+  <section id="cara-pesan" class="how-to-order">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Mudah & Cepat</span>
+        <h2>Cara <span class="accent">Pesan Sayuran</span></h2>
+        <p>Hanya 3 langkah sederhana dan sayuran segar siap di tangan Anda</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-number">01</div>
+          <div class="step-icon">🛒</div>
+          <h3>Pilih Produk</h3>
+          <p>
+            Lihat katalog produk kami, pilih sayuran segar yang Anda butuhkan
+            sesuai kebutuhan dan selera.
+          </p>
+        </div>
+        <div class="step-divider">→</div>
+        <div class="step-card">
+          <div class="step-number">02</div>
+          <div class="step-icon">💬</div>
+          <h3>Hubungi Admin via WhatsApp</h3>
+          <p>
+            Klik tombol "Pesan" atau hubungi admin kami di WhatsApp. Konfirmasikan
+            jenis produk, jumlah, dan alamat pengiriman.
+          </p>
+        </div>
+        <div class="step-divider">→</div>
+        <div class="step-card">
+          <div class="step-number">03</div>
+          <div class="step-icon">🚚</div>
+          <h3>Produk Dikirim / Ambil di Titik</h3>
+          <p>
+            Produk kami antar ke rumah Anda atau bisa diambil sendiri di titik
+            pengambilan desa yang telah ditentukan.
+          </p>
+        </div>
+      </div>
+
+      <div class="steps-cta">
+        <a href="https://wa.me/6281234567890?text=Halo%20SegarDesa,%20saya%20ingin%20memesan%20sayuran"
+           class="btn btn-primary btn-lg" target="_blank" rel="noopener">
+          💬 Pesan via WhatsApp Sekarang
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TESTIMONI ===================== -->
+  <section id="testimoni" class="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Kata Pelanggan</span>
+        <h2>Mereka Sudah <span class="accent">Merasakannya</span></h2>
+        <p>Kepercayaan pelanggan adalah prioritas utama kami</p>
+      </div>
+
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+          <p class="testimonial-text">
+            "Sayurannya beneran segar banget! Bayam sama kangkungnya masih kinclong waktu nyampe.
+            Harganya juga murah dibanding beli di pasar. Sekarang langganan terus deh!"
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background:#a5d6a7;">🧕</div>
+            <div>
+              <strong>Ibu Sari Rahayu</strong>
+              <span>Ibu Rumah Tangga, Desa Makmur</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card featured">
+          <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+          <p class="testimonial-text">
+            "Warung saya makin rame sejak pakai bahan dari SegarDesa. Sayurnya segar, pelanggan
+            warung saya puas. Pengiriman juga tepat waktu setiap pagi. Mantap!"
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background:#ffe082;">👨</div>
+            <div>
+              <strong>Pak Budi Santoso</strong>
+              <span>Pemilik Warung Makan</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+          <p class="testimonial-text">
+            "Sudah 3 bulan langganan SegarDesa. Kualitasnya konsisten, fresh setiap hari.
+            Senang juga bisa bantu petani lokal. Highly recommended!"
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background:#b39ddb;">👩</div>
+            <div>
+              <strong>Mbak Dewi Lestari</strong>
+              <span>Pelanggan Langganan</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CTA ===================== -->
+  <section class="cta-section">
+    <div class="container cta-inner">
+      <div class="cta-text">
+        <h2>Siap Makan Sayuran <span class="accent-light">Lebih Segar</span>?</h2>
+        <p>
+          Pesan sekarang dan rasakan perbedaan sayuran langsung dari petani desa.
+          Segar, sehat, dan mendukung petani lokal!
+        </p>
+      </div>
+      <div class="cta-btns">
+        <a href="https://wa.me/6281234567890?text=Halo%20SegarDesa,%20saya%20ingin%20memesan%20sayuran"
+           class="btn btn-white btn-lg" target="_blank" rel="noopener">
+          💬 Pesan via WhatsApp
+        </a>
+        <a href="#produk" class="btn btn-outline-white btn-lg">
+          🛒 Lihat Produk
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FORM PENDAFTARAN PETANI ===================== -->
+  <section id="daftar-petani" class="register-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Bergabung Bersama Kami</span>
+        <h2>Daftar sebagai <span class="accent">Petani / Pedagang Mitra</span></h2>
+        <p>
+          Ingin menjual hasil panen Anda bersama SegarDesa? Daftarkan diri Anda sekarang
+          dan kami akan menghubungi Anda sesegera mungkin.
+        </p>
+      </div>
+
+      <!-- Pesan sukses / error -->
+      <div id="formAlert" class="form-alert" role="alert" aria-live="polite" hidden></div>
+
+      <form id="registerForm" class="register-form" novalidate>
+        <div class="form-grid">
+
+          <!-- Informasi Pribadi -->
+          <fieldset class="form-section">
+            <legend>📋 Informasi Pribadi</legend>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Nama Lengkap <span class="required">*</span></label>
+                <input type="text" id="name" name="name" placeholder="Contoh: Budi Santoso" required />
+                <span class="field-error" id="nameError"></span>
+              </div>
+              <div class="form-group">
+                <label for="phone">Nomor HP / WhatsApp <span class="required">*</span></label>
+                <input type="tel" id="phone" name="phone" placeholder="Contoh: 0812-3456-7890" required />
+                <span class="field-error" id="phoneError"></span>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="email@contoh.com" />
+              </div>
+              <div class="form-group">
+                <label for="sellerType">Jenis Pendaftar <span class="required">*</span></label>
+                <select id="sellerType" name="sellerType" required>
+                  <option value="petani">🌾 Petani</option>
+                  <option value="pedagang">🏪 Pedagang / Distributor</option>
+                  <option value="kelompok">👥 Kelompok Tani</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Informasi Lokasi -->
+          <fieldset class="form-section">
+            <legend>📍 Informasi Lokasi</legend>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="village">Nama Desa <span class="required">*</span></label>
+                <input type="text" id="village" name="village" placeholder="Contoh: Desa Makmur" required />
+                <span class="field-error" id="villageError"></span>
+              </div>
+              <div class="form-group">
+                <label for="district">Kecamatan / Kabupaten</label>
+                <input type="text" id="district" name="district" placeholder="Contoh: Kec. Sejahtera" />
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Informasi Usaha -->
+          <fieldset class="form-section">
+            <legend>🌾 Informasi Usaha Pertanian</legend>
+            <div class="form-group">
+              <label for="products">Produk yang Dijual <span class="required">*</span></label>
+              <input type="text" id="products" name="products"
+                     placeholder="Contoh: Bayam, Kangkung, Tomat, Wortel" required />
+              <span class="field-hint">Pisahkan dengan koma jika lebih dari satu produk</span>
+              <span class="field-error" id="productsError"></span>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="area">Luas Lahan</label>
+                <input type="text" id="area" name="area" placeholder="Contoh: 0.5 hektar" />
+              </div>
+              <div class="form-group">
+                <label for="experience">Pengalaman Bertani</label>
+                <select id="experience" name="experience">
+                  <option value="">-- Pilih --</option>
+                  <option value="pemula">Pemula (< 1 tahun)</option>
+                  <option value="1-3 tahun">1 – 3 tahun</option>
+                  <option value="3-5 tahun">3 – 5 tahun</option>
+                  <option value=">5 tahun">Lebih dari 5 tahun</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
+
+        </div><!-- /form-grid -->
+
+        <div class="form-submit">
+          <button type="submit" class="btn btn-primary btn-lg" id="submitBtn">
+            <span id="submitText">🌱 Daftar Sekarang</span>
+            <span id="submitLoader" hidden>⏳ Mengirim...</span>
+          </button>
+          <p class="form-note">
+            Dengan mendaftar, Anda menyetujui untuk dihubungi oleh tim SegarDesa
+            melalui nomor WhatsApp yang Anda daftarkan.
+          </p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER / KONTAK ===================== -->
+  <footer id="kontak" class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="logo footer-logo">
+          <span class="logo-icon">🌿</span>
+          <span>SegarDesa</span>
+        </div>
+        <p>
+          Sayuran segar langsung dari petani desa.
+          Mendukung UMKM lokal untuk ekonomi desa yang lebih baik.
+        </p>
+        <div class="footer-socials">
+          <a href="https://wa.me/6281234567890" target="_blank" rel="noopener" title="WhatsApp">
+            💬 WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <h4>Navigasi</h4>
+        <ul>
+          <li><a href="#beranda">Beranda</a></li>
+          <li><a href="#produk">Produk</a></li>
+          <li><a href="#keunggulan">Keunggulan</a></li>
+          <li><a href="#cara-pesan">Cara Pesan</a></li>
+          <li><a href="#testimoni">Testimoni</a></li>
+          <li><a href="#daftar-petani">Daftar Petani</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <h4>Produk Unggulan</h4>
+        <ul>
+          <li>🥬 Bayam Segar</li>
+          <li>🌿 Kangkung</li>
+          <li>🌶️ Cabai Merah</li>
+          <li>🍅 Tomat</li>
+          <li>🥦 Sawi Hijau</li>
+          <li>🥕 Wortel</li>
+        </ul>
+      </div>
+
+      <div class="footer-contact">
+        <h4>Kontak</h4>
+        <ul>
+          <li>
+            <span>📍</span>
+            <span>Desa Makmur, Kecamatan Sejahtera,<br />Kabupaten Nusantara</span>
+          </li>
+          <li>
+            <span>📱</span>
+            <a href="https://wa.me/6281234567890">0812-3456-7890</a>
+          </li>
+          <li>
+            <span>📧</span>
+            <a href="mailto:info@segardesa.id">info@segardesa.id</a>
+          </li>
+        </ul>
+
+        <a href="dashboard.html" class="btn btn-outline-white-sm dashboard-link" target="_blank">
+          📊 Dashboard Admin
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <p>© 2024 <strong>SegarDesa</strong>. Hak Cipta Dilindungi.</p>
+        <p>Dibuat dengan ❤️ untuk mendukung petani dan UMKM Desa</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Tombol WhatsApp mengambang -->
+  <a href="https://wa.me/6281234567890?text=Halo%20SegarDesa,%20saya%20ingin%20memesan%20sayuran"
+     class="wa-float" target="_blank" rel="noopener" title="Chat WhatsApp">
+    💬
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
